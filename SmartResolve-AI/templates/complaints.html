@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Complaints</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🤖 SmartResolve AI
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/complaints">Complaints</a>
+    </nav>
+
+</header>
+
+
+<div class="complaints-container">
+
+    <h1>
+        📋 Complaint Management
+    </h1>
+
+
+    {% if complaints %}
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Student</th>
+
+                    <th>Complaint</th>
+
+                    <th>Category</th>
+
+                    <th>Priority</th>
+
+                    <th>Department</th>
+
+                    <th>Status</th>
+
+                    <th>Date</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for complaint in complaints %}
+
+                <tr>
+
+                    <td>
+                        #{{ complaint.id }}
+                    </td>
+
+
+                    <td>
+
+                        <strong>
+                            {{ complaint.student_name }}
+                        </strong>
+
+                        <small>
+                            {{ complaint.email }}
+                        </small>
+
+                    </td>
+
+
+                    <td class="complaint-text">
+
+                        {{ complaint.complaint }}
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="category-badge">
+
+                            {{ complaint.category }}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        {% if complaint.priority == "High" %}
+
+                        <span class="priority high-priority">
+                            🚨 High
+                        </span>
+
+                        {% elif complaint.priority == "Medium" %}
+
+                        <span class="priority medium-priority">
+                            ⚠️ Medium
+                        </span>
+
+                        {% else %}
+
+                        <span class="priority low-priority">
+                            🟢 Low
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ complaint.department }}
+
+                    </td>
+
+
+                    <td>
+
+                        <form
+                            class="status-form"
+                            data-id="{{ complaint.id }}"
+                        >
+
+                            <select name="status">
+
+                                <option
+                                    value="Pending"
+                                    {% if complaint.status == "Pending" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Pending
+                                </option>
+
+
+                                <option
+                                    value="In Progress"
+                                    {% if complaint.status == "In Progress" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    In Progress
+                                </option>
+
+
+                                <option
+                                    value="Resolved"
+                                    {% if complaint.status == "Resolved" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Resolved
+                                </option>
+
+
+                                <option
+                                    value="Rejected"
+                                    {% if complaint.status == "Rejected" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Rejected
+                                </option>
+
+                            </select>
+
+                        </form>
+
+                    </td>
+
+
+                    <td>
+
+                        {{ complaint.created_at }}
+
+                    </td>
+
+
+                    <td>
+
+                        <form
+                            method="POST"
+                            action="/delete/{{ complaint.id }}"
+                            onsubmit="return confirm('Delete this complaint?');"
+                        >
+
+                            <button
+                                type="submit"
+                                class="delete-btn">
+
+                                🗑️
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="no-data">
+
+        <h2>
+            📭 No Complaints Found
+        </h2>
+
+        <p>
+            No student complaints have been submitted yet.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<script>
+
+document.querySelectorAll(".status-form")
+.forEach(form => {
+
+    form.querySelector("select")
+    .addEventListener("change", function() {
+
+        const id = form.dataset.id;
+
+        const status = this.value;
+
+        fetch(`/update-status/${id}`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                "application/x-www-form-urlencoded"
+            },
+
+            body:
+            `status=${encodeURIComponent(status)}`
+
+        })
+        .then(response => response.json())
+
+        .then(data => {
+
+            if(data.success) {
+
+                alert(
+                    "Complaint status updated successfully!"
+                );
+
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+
+</body>
+
+</html>

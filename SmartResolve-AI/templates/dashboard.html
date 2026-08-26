@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartResolve Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🤖 SmartResolve AI
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/complaints">Complaints</a>
+    </nav>
+
+</header>
+
+
+<div class="dashboard-container">
+
+    <h1>
+        📊 Admin Dashboard
+    </h1>
+
+    <p>
+        SmartResolve AI Complaint Management Dashboard
+    </p>
+
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Complaints</h3>
+            <div class="stat-number">
+                {{ total }}
+            </div>
+        </div>
+
+
+        <div class="stat-card pending">
+            <h3>Pending</h3>
+            <div class="stat-number">
+                {{ pending }}
+            </div>
+        </div>
+
+
+        <div class="stat-card progress">
+            <h3>In Progress</h3>
+            <div class="stat-number">
+                {{ progress }}
+            </div>
+        </div>
+
+
+        <div class="stat-card resolved">
+            <h3>Resolved</h3>
+            <div class="stat-number">
+                {{ resolved }}
+            </div>
+        </div>
+
+
+        <div class="stat-card high">
+            <h3>High Priority</h3>
+            <div class="stat-number">
+                {{ high }}
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-actions">
+
+        <a href="/complaints"
+           class="dashboard-button">
+
+            📋 Manage Complaints
+
+        </a>
+
+        <a href="/"
+           class="dashboard-button">
+
+            ➕ New Complaint
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <p>
+        © 2026 SmartResolve AI
+    </p>
+
+</footer>
+
+</body>
+
+</html>

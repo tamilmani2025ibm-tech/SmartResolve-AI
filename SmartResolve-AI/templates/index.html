@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartResolve AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🤖 SmartResolve AI
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/complaints">Complaints</a>
+    </nav>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            SmartResolve AI
+        </h1>
+
+        <h2>
+            AI-Powered Student Complaint Management System
+        </h2>
+
+        <p>
+            Submit your complaint and let our intelligent
+            system automatically analyze, prioritize and
+            route it to the correct department.
+        </p>
+
+        <a href="#complaint-form"
+           class="hero-button">
+            Submit Complaint
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="features">
+
+    <div class="feature-card">
+        <span>🤖</span>
+        <h3>AI Analysis</h3>
+        <p>
+            Automatically analyzes complaint text.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <span>🚨</span>
+        <h3>Priority Detection</h3>
+        <p>
+            Identifies High, Medium and Low priority.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <span>🏢</span>
+        <h3>Department Routing</h3>
+        <p>
+            Sends complaints to the correct department.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <span>📊</span>
+        <h3>Admin Dashboard</h3>
+        <p>
+            Manage and track complaints easily.
+        </p>
+    </div>
+
+</section>
+
+
+<section class="complaint-section"
+         id="complaint-form">
+
+    <div class="form-container">
+
+        <h2>
+            📝 Submit Your Complaint
+        </h2>
+
+        <p class="subtitle">
+            Describe your problem clearly.
+        </p>
+
+
+        <form id="complaintForm">
+
+            <label>
+                Student Name
+            </label>
+
+            <input
+                type="text"
+                name="student_name"
+                placeholder="Enter your name"
+                required
+            >
+
+
+            <label>
+                Email
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+
+            <label>
+                Complaint Description
+            </label>
+
+            <textarea
+                name="complaint"
+                id="complaintText"
+                rows="6"
+                placeholder="Example: The WiFi is not working in our computer lab."
+                required
+            ></textarea>
+
+
+            <button
+                type="button"
+                onclick="analyzeComplaint()"
+                class="analyze-btn">
+
+                🤖 Analyze Complaint
+
+            </button>
+
+
+            <div id="analysisResult"
+                 class="analysis-result"
+                 style="display:none;">
+
+                <h3>
+                    AI Analysis Result
+                </h3>
+
+                <p>
+                    <strong>Category:</strong>
+                    <span id="resultCategory"></span>
+                </p>
+
+                <p>
+                    <strong>Priority:</strong>
+                    <span id="resultPriority"></span>
+                </p>
+
+                <p>
+                    <strong>Department:</strong>
+                    <span id="resultDepartment"></span>
+                </p>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="submit-btn">
+
+                🚀 Submit Complaint
+
+            </button>
+
+        </form>
+
+
+        <div id="successMessage"
+             class="success-message">
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 SmartResolve AI |
+        AI-Powered Student Complaint Management System
+    </p>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+</body>
+
+</html>
